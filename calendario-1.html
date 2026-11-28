@@ -1,0 +1,1484 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<script src="static/demo/demo.js"></script>
+<link rel="stylesheet" href="static/demo/demo.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="static/core/css/base.css">
+    <link rel="stylesheet" href="static/core/css/menu_lateral.css">
+    <link rel="stylesheet" href="static/core/css/modal.css">
+    <link rel="stylesheet" href="static/turmas/css/modal_entrar_turma.css">
+    <link rel="stylesheet" href="static/eventos/css/criar_evento.css">
+    <!-- <link rel="stylesheet" href="static/eventos/css/criar_calendario.css"> -->
+    
+    <link rel="stylesheet" href="static/core/css/banner.css">
+    <link rel="stylesheet" href="static/core/css/pagina_banner.css">
+    <link rel="stylesheet" href="static/core/css/grade_eventos.css">
+    <link rel="stylesheet" href="static/core/css/painel_membros.css">
+    <link rel="stylesheet" href="static/eventos/css/modal_criar_evento.css">
+    <link rel="stylesheet" href="static/calendarios/css/atualizar_calendario.css">
+
+
+    <title>CAP - Física</title>
+</head>
+
+<body>
+    
+    
+
+
+<div class="menu-lateral">
+
+    <!------------------------------ TRILHO ------------------------------>
+    <nav class="trilho" aria-label="Navegação principal">
+        <button type="button" class="trilho__botao trilho__alternar" data-alternar-menu title="Recolher menu" aria-label="Recolher menu" aria-expanded="true">
+            <span class="material-symbols-outlined">left_panel_close</span>
+        </button>
+        <a href="agenda.html" class="trilho__botao " title="Agenda" aria-label="Agenda">
+            <span class="material-symbols-outlined">calendar_month</span>
+        </a>
+        <a href="perfil.html" class="trilho__botao " title="Seu perfil" aria-label="Seu perfil">
+            <span class="material-symbols-outlined">account_circle</span>
+        </a>
+
+        <hr class="trilho__divisor">
+
+        <ul class="trilho__turmas">
+            
+                <li>
+                    <a
+                        href="turma-1.html"
+                        class="trilho__turma paleta-3 ativo"
+                        title="Infoweb 3M"
+                        aria-label="Turma Infoweb 3M"
+                        aria-current="page"
+                    >3M</a>
+                </li>
+            
+                <li>
+                    <a
+                        href="turma-2.html"
+                        class="trilho__turma paleta-7"
+                        title="Infoweb 2V"
+                        aria-label="Turma Infoweb 2V"
+                        
+                    >2V</a>
+                </li>
+            
+                <li>
+                    <a
+                        href="turma-3.html"
+                        class="trilho__turma paleta-1"
+                        title="Dependentes em sociologia 😵"
+                        aria-label="Turma Dependentes em sociologia 😵"
+                        
+                    >SOC</a>
+                </li>
+            
+                <li>
+                    <a
+                        href="turma-4.html"
+                        class="trilho__turma paleta-5"
+                        title="Turma vazia"
+                        aria-label="Turma Turma vazia"
+                        
+                    >TV</a>
+                </li>
+            
+        </ul>
+
+        <a href="#demo" data-demo-rota="/turmas/criar_turma" class="trilho__botao" data-rotulo="Criar turma" aria-label="Criar turma">
+            <span class="material-symbols-outlined">add</span>
+        </a>
+        <a href="#" class="trilho__botao" data-abrir-modal="modal-entrar-turma" data-rotulo="Entrar em turma com código" aria-label="Entrar em turma com código">
+            <span class="material-symbols-outlined">group_add</span>
+        </a>
+
+        <a href="login.html" class="trilho__botao trilho__sair" title="Sair" aria-label="Sair">
+            <span class="material-symbols-outlined">logout</span>
+        </a>
+    </nav>
+
+    <!------------------------------ PAINEL ------------------------------>
+    <div class="menu-lateral__painel">
+        <a href="agenda.html" class="menu-lateral__logo">
+            <img src="static/core/logos/logo5.svg" alt="CAP" class="logo">
+        </a>
+
+        
+        
+
+        <section class="painel-turmas">
+            <h2 class="menu-lateral__secao">
+                Turmas
+                <a href="#demo" data-demo-rota="/turmas/criar_turma" class="menu-lateral__acao-secao" title="Criar turma" aria-label="Criar turma">
+                    <span class="material-symbols-outlined">add</span>
+                </a>
+            </h2>
+            
+                
+                <div class="painel-turma paleta-3">
+                    <a href="turma-1.html">
+                        <div class="item-menu turma painel-turma__titulo " data-id-turma="1" title="Infoweb 3M">
+                            <button type="button" class="botao-menu caixa caixa--sigla preenchida" aria-label="Mostrar ou ocultar os eventos da turma">3M</button>
+                            <p class="texto-menu">Infoweb 3M</p>
+                        </div>
+                    </a>
+                    <ul class="painel-turma__calendarios">
+                        
+                            <li>
+                                <a href="calendario-1.html">
+                                    <div class="item-menu calendario ativo" data-id-calendario="1">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Física</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-2.html">
+                                    <div class="item-menu calendario " data-id-calendario="2">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">ICS</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-3.html">
+                                    <div class="item-menu calendario " data-id-calendario="3">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">PAW</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-4.html">
+                                    <div class="item-menu calendario " data-id-calendario="4">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Português</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-5.html">
+                                    <div class="item-menu calendario " data-id-calendario="5">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">História</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-6.html">
+                                    <div class="item-menu calendario " data-id-calendario="6">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Biologia</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-7.html">
+                                    <div class="item-menu calendario " data-id-calendario="7">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Filosofia</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-8.html">
+                                    <div class="item-menu calendario " data-id-calendario="8">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Inglês nível 4</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-9.html">
+                                    <div class="item-menu calendario " data-id-calendario="9">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Gestão e empreendedorismo</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-10.html">
+                                    <div class="item-menu calendario " data-id-calendario="10">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Matemática</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a href="calendario-11.html">
+                                    <div class="item-menu calendario " data-id-calendario="11">
+                                        <button type="button" class="botao-menu caixa preenchida" aria-label="Mostrar ou ocultar os eventos do calendário"></button>
+                                        <p class="texto-menu">Projeto Integrador</p>
+                                    </div>
+                                </a>
+                            </li>
+                        
+                    </ul>
+                </div>
+                
+            
+                
+            
+                
+            
+                
+            
+        </section>
+    </div>
+
+</div>
+
+
+    
+<div id="criarcalendarioModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" aria-label="Fechar">&times;</span>
+        <section class="card_calendario">
+            <h1>Criar Calendário</h1>
+            <p class="subtitulo">Preencha as informações para criar um calendário.</p>
+
+            <form id="form_criar_calendario" method="post" action="">
+                <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                <div class="campo">
+                    <label for="nome_calendario">Nome do calendário</label>
+                    <input
+                        type="text"
+                        id="nome_calendario"
+                        name="nome_calendario"
+                        placeholder="Ex.: Eventos Acadêmicos"
+                        maxlength="100"
+                        required
+                    >
+                    <small id="erro_nome" class="mensagem_erro"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="descricao_calendario">Descrição</label>
+                    <textarea
+                        id="descricao_calendario"
+                        name="descricao_calendario"
+                        rows="5"
+                        placeholder="Coloque a descrição do calendário"
+                        maxlength="500"
+                        required
+                    ></textarea>
+                    <small id="erro_descricao" class="mensagem_erro"></small>
+                </div>
+
+                <div id="mensagem_sucesso" class="mensagem_sucesso"></div>
+
+                <div class="botoes">
+                    <button type="button" class="btn_cancelar" onclick="cancelar_criacao()">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn_criar">
+                        Criar calendário
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+ 
+
+    
+
+<dialog
+    class="cap-modal modal-entrar-turma"
+    id="modal-entrar-turma"
+    aria-labelledby="modal-entrar-turma-titulo"
+    data-url-buscar="/turmas/buscar_turma"
+    data-url-entrar="/turmas/entrar_turma"
+>
+    <form class="cap-modal__conteudo" id="form-entrar-turma" novalidate>
+        <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+
+        <header class="cap-modal__cabecalho">
+            <div>
+                <h2 class="cap-modal__titulo" id="modal-entrar-turma-titulo">Entrar em turma</h2>
+                <p class="cap-modal__subtitulo">Digite o código da turma para procurá-la.</p>
+            </div>
+            <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+        </header>
+
+        <p class="cap-modal__erro" data-erro role="alert" hidden></p>
+
+        
+        <div class="cap-modal__campo">
+            <label for="entrar-turma-codigo">Código da turma</label>
+            <div class="entrar-turma__busca">
+                <input
+                    id="entrar-turma-codigo"
+                    name="codigo"
+                    type="text"
+                    maxlength="6"
+                    placeholder="Ex.: aB3x9Z"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                >
+                <button type="button" class="cap-modal__botao" data-acao="procurar">Procurar</button>
+            </div>
+        </div>
+
+        
+        <section class="entrar-turma__resultado" data-resultado hidden>
+            <h3 class="entrar-turma__nome" data-turma-nome></h3>
+            <p class="entrar-turma__descricao" data-turma-descricao></p>
+
+            <fieldset class="entrar-turma__calendarios">
+                <legend>Calendários que você quer acompanhar</legend>
+                <p class="entrar-turma__vazio" data-sem-calendarios hidden>
+                    Esta turma ainda não tem calendários.
+                </p>
+                <ul data-lista-calendarios></ul>
+            </fieldset>
+        </section>
+
+        <footer class="cap-modal__rodape">
+            <button type="button" class="cap-modal__botao" data-fechar-modal>Cancelar</button>
+            <button type="submit" class="cap-modal__botao cap-modal__botao--principal" data-acao="entrar" hidden>
+                Entrar
+            </button>
+        </footer>
+    </form>
+</dialog>
+
+
+    <main class="container-vertical-body">
+        
+<div class="pagina-banner paleta-3">
+    
+
+    <header class="banner">
+        
+            <div class="banner__acoes">
+                <a href="#demo" data-demo-rota="/calendarios/atualizar_calendario/1" class="icone banner__acao" aria-label="Editar calendário">
+                    <span class="material-symbols-outlined">edit</span>
+                </a>
+                <button
+                    type="button"
+                    class="icone banner__acao"
+                    data-abrir-modal="modal-excluir-calendario"
+                    aria-label="Excluir calendário"
+                >
+                    <span class="material-symbols-outlined">delete</span>
+                </button>
+            </div>
+        
+
+        <h1 class="banner__titulo">Física</h1>
+
+        
+            <div class="banner__rodape">
+                <ul class="submenu paleta-3" role="tablist">
+                    <li role="tab" tabindex="0" data-id-painel="painel-eventos">Eventos</li>
+                    <li role="tab" tabindex="0" data-id-painel="painel-membros">Membros</li>
+                </ul>
+
+                <a href="turma-1.html" class="banner__etiqueta">
+                    <span class="material-symbols-outlined">groups</span>
+                    Infoweb 3M
+                </a>
+            </div>
+        
+    </header>
+
+    
+        <dialog class="cap-modal" id="modal-excluir-calendario" aria-labelledby="modal-excluir-calendario-titulo">
+            <form class="cap-modal__conteudo" method="post" action="/calendarios/deletar_calendario/1">
+                <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                <header class="cap-modal__cabecalho">
+                    <h2 class="cap-modal__titulo" id="modal-excluir-calendario-titulo">
+                        Excluir calendário?
+                    </h2>
+                    <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                </header>
+
+                
+                    <p>"Física" e seus eventos serão apagados para todos os participantes da turma.</p>
+                
+
+                <footer class="cap-modal__rodape">
+                    <button type="button" class="cap-modal__botao" data-fechar-modal>Cancelar</button>
+                    <button type="submit" class="cap-modal__botao cap-modal__botao--principal">
+                        Excluir
+                    </button>
+                </footer>
+            </form>
+        </dialog>
+    
+
+    <div id="painel-eventos" class="painel-eventos">
+        <div class="calendario-geral" >
+    <div class="ferramentas-navegacao">
+        <div class="ferramentas-navegacao__periodo">
+            <a href="#demo" data-demo-rota="/voltar_para_hoje" class="voltar-para-hoje">Hoje</a>
+            <div class="navegacao-semana" role="group" aria-label="Navegar entre semanas">
+                <a href="#demo" data-demo-rota="/semana_anterior" class="icone-semana-anterior" title="Semana anterior" aria-label="Semana anterior">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </a>
+                <a href="#demo" data-demo-rota="/proxima_semana" class="icone-proxima-semana" title="Próxima semana" aria-label="Próxima semana">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </a>
+            </div>
+            <div class="seletor-data">
+                <button type="button" class="seletor-data__botao" aria-label="Escolher uma data" title="Escolher uma data">
+                    <h2 class="mes-em-foco">Novembro 2026</h2>
+                    <span class="material-symbols-outlined">expand_more</span>
+                </button>
+                <input type="date" class="seletor-data__campo" tabindex="-1" aria-hidden="true"
+                    value="2026-11-28"
+                    data-url="/ir_para_data">
+            </div>
+        </div>
+        <button type="button" class="botao-criar-evento">Criar evento</button>
+    </div>
+
+    <div class="scroll-container">
+        <div class="calendario-geral-2">
+            <div></div>
+    
+            <div class="datas">
+                
+                    <p>dom 22</p>
+                
+                    <p>seg 23</p>
+                
+                    <p>ter 24</p>
+                
+                    <p>qua 25</p>
+                
+                    <p>qui 26</p>
+                
+                    <p>sex 27</p>
+                
+                    <p>sab 28</p>
+                
+            </div>
+    
+            <div class="horarios">
+                
+                    <div>00:00</div>
+                
+                    <div>01:00</div>
+                
+                    <div>02:00</div>
+                
+                    <div>03:00</div>
+                
+                    <div>04:00</div>
+                
+                    <div>05:00</div>
+                
+                    <div>06:00</div>
+                
+                    <div>07:00</div>
+                
+                    <div>08:00</div>
+                
+                    <div>09:00</div>
+                
+                    <div>10:00</div>
+                
+                    <div>11:00</div>
+                
+                    <div>12:00</div>
+                
+                    <div>13:00</div>
+                
+                    <div>14:00</div>
+                
+                    <div>15:00</div>
+                
+                    <div>16:00</div>
+                
+                    <div>17:00</div>
+                
+                    <div>18:00</div>
+                
+                    <div>19:00</div>
+                
+                    <div>20:00</div>
+                
+                    <div>21:00</div>
+                
+                    <div>22:00</div>
+                
+                    <div>23:00</div>
+                
+                <span></span>
+            </div>
+    
+            <div class="grade-eventos">
+                <div class="colunas-datas">
+                    
+                        <div data-data="2026-11-22"></div>
+                    
+                        <div data-data="2026-11-23"></div>
+                    
+                        <div data-data="2026-11-24"></div>
+                    
+                        <div data-data="2026-11-25"></div>
+                    
+                        <div data-data="2026-11-26"></div>
+                    
+                        <div data-data="2026-11-27"></div>
+                    
+                        <div data-data="2026-11-28"></div>
+                    
+                </div>
+    
+                <div class="linhas-horizontais">
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                        <div class="container-linha-horizontal">
+                            <div class="linha-horizontal"></div>
+                        </div>
+                    
+                    <span class="container-linha-horizontal"></span>
+                </div>
+
+                
+                    <div role="button" tabindex="0" data-evento-id="1"
+                        class="evento-calendario paleta-3"
+                        data-calendario-id="1"
+                        data-turma-id="1"
+                        data-calendario-oculto="0"
+                        data-turma-oculta="0"
+                        data-data="2026-11-23"
+                        data-inicio="07:00"
+                        data-fim="08:30"
+                        aria-label="Visualizar evento Física - aula">
+                        <div class="conteudo-evento">
+                            <div class="evento-titulo">Física - aula</div>
+                            <div class="evento-horario">
+                                07:00 - 08:30
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div role="button" tabindex="0" data-evento-id="2"
+                        class="evento-calendario paleta-3"
+                        data-calendario-id="1"
+                        data-turma-id="1"
+                        data-calendario-oculto="0"
+                        data-turma-oculta="0"
+                        data-data="2026-11-25"
+                        data-inicio="07:00"
+                        data-fim="08:30"
+                        aria-label="Visualizar evento Física - aula">
+                        <div class="conteudo-evento">
+                            <div class="evento-titulo">Física - aula</div>
+                            <div class="evento-horario">
+                                07:00 - 08:30
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    
+
+<div id="eventModal" class="modal-criar-evento">
+    <div class="modal-criar-evento-conteudo">
+
+        <h2>Criar Evento</h2>
+
+        <form method="post" action="/eventos/criar/">
+            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+            <input type="hidden" name="next" id="criar-evento-next" value="">
+
+            <label for="calendario">Calendario</label>
+
+            <div class="selecionar-calendario">
+                <input type="hidden" name="id-calendario" id="id-calendario" value="1">
+
+                <button type="button" class="calendario-selecionado">
+                    <div class="opcao-calendario selecionado">
+                        
+                            <div class="circulo paleta-3"></div>
+                            
+                            <div class="info-calendario">
+                                <p class="nome-calendario">Física</p>
+                                
+                                    <p class="nome-turma">Infoweb 3M</p>
+                                    
+                            </div>
+                            
+                            <div class="icone icone-abrir-opcoes-calendarios">
+                                <img src="static/core/icones/chevron_down.svg" alt="">
+                            </div>
+                        
+                    </div>
+                </button>
+
+                <div class="opcoes-calendario oculto">
+                    
+                        <div class="opcao-calendario" data-id-calendario="1">
+                            <div class="circulo paleta-3"></div>
+                            
+                            <div class="info-calendario">
+                                <p class="nome-calendario">Física</p>
+                                
+                                    <p class="nome-turma">Infoweb 3M</p>
+                                    
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+            
+            <label for="titulo">Título</label>
+            <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                maxlength="100"
+                placeholder="Digite o título do evento">
+
+            <label for="data">Data</label>
+            <input
+                type="date"
+                id="data"
+                name="data"
+                required>
+
+            <div class="horarios-evento">
+                <div>
+                    <label for="inicio">Início</label>
+                    <input
+                        type="time"
+                        id="inicio"
+                        name="inicio"
+                        required>
+                </div>
+
+                <div>
+                    <label for="fim">Fim</label>
+                    <input
+                        type="time"
+                        id="fim"
+                        name="fim"
+                        required>
+                </div>
+            </div>
+            <label for="descricao">Descrição</label>
+            <textarea
+                id="descricao"
+                name="descricao"
+                maxlength="500"
+                placeholder="Digite a descrição do evento (opcional)"></textarea>
+
+            <p id="erro-criar-evento" class="erro-evento" role="alert" hidden></p>
+
+            <div class="botoes-evento">
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    class="botao-cancelar-evento">
+                    Cancelar
+                </button>
+                <button
+                    type="submit"
+                    class="botao-salvar-evento"
+                    >
+                    Salvar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+    
+
+<link rel="stylesheet" href="static/eventos/css/modal_detalhes_evento.css">
+
+<dialog
+    class="evt-modal"
+    id="modal-detalhes-evento"
+    aria-labelledby="evt-titulo"
+    data-url-detalhes="/eventos/0/detalhes/"
+>
+    
+    <section class="evt-painel" data-painel="visualizar">
+        <header class="evt-cab">
+            <div class="evt-cab__texto">
+                <p class="evt-calendario" data-campo="calendario"></p>
+                <h2 class="evt-titulo" id="evt-titulo" data-campo="titulo"></h2>
+            </div>
+            <button type="button" class="evt-x" data-fechar aria-label="Fechar">&times;</button>
+        </header>
+
+        <dl class="evt-resumo">
+            <div>
+                <dt>Data</dt>
+                <dd data-campo="data"></dd>
+            </div>
+            <div>
+                <dt>Horário</dt>
+                <dd data-campo="horario"></dd>
+            </div>
+        </dl>
+
+        <div class="evt-descricao">
+            <h3>Descrição</h3>
+            <p data-campo="descricao"></p>
+        </div>
+
+        <footer class="evt-rodape">
+            <button type="button" class="evt-btn evt-btn--texto" data-fechar>Fechar</button>
+            <button type="button" class="evt-btn evt-btn--principal evt-btn--atualizar" data-acao="editar" hidden>
+                Atualizar evento
+            </button>
+        </footer>
+    </section>
+
+    
+    <form class="evt-painel" data-painel="editar" method="post" novalidate hidden>
+        <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+
+        <header class="evt-cab">
+            <h2 class="evt-titulo">Atualizar evento</h2>
+            <button type="button" class="evt-x" data-fechar aria-label="Fechar">&times;</button>
+        </header>
+
+        <p class="evt-erro evt-erro--geral" data-erro="__all__" role="alert" hidden></p>
+
+        <div class="evt-campo">
+            <label for="evt-f-titulo">Título</label>
+            <input id="evt-f-titulo" name="titulo" type="text" maxlength="100" required>
+            <p class="evt-erro" data-erro="titulo" hidden></p>
+        </div>
+
+        <div class="evt-linha">
+            <div class="evt-campo">
+                <label for="evt-f-data">Data</label>
+                <input id="evt-f-data" name="data" type="date" required>
+                <p class="evt-erro" data-erro="data" hidden></p>
+            </div>
+            <div class="evt-campo">
+                <label for="evt-f-inicio">Início</label>
+                <input id="evt-f-inicio" name="inicio" type="time" required>
+                <p class="evt-erro" data-erro="inicio" hidden></p>
+            </div>
+            <div class="evt-campo">
+                <label for="evt-f-fim">Fim</label>
+                <input id="evt-f-fim" name="fim" type="time" required>
+                <p class="evt-erro" data-erro="fim" hidden></p>
+            </div>
+        </div>
+
+        <div class="evt-campo">
+            <label for="evt-f-descricao">Descrição</label>
+            <textarea id="evt-f-descricao" name="descricao" rows="4" maxlength="500"
+                placeholder="Adicione detalhes, links ou observações"></textarea>
+            <p class="evt-erro" data-erro="descricao" hidden></p>
+        </div>
+
+        <footer class="evt-rodape evt-rodape--direita">
+            <button type="button" class="evt-btn evt-btn--borda" data-acao="cancelar">Cancelar</button>
+            <button type="submit" class="evt-btn evt-btn--principal">Salvar alterações</button>
+        </footer>
+    </form>
+</dialog>
+
+<script src="static/eventos/js/modal_detalhes_evento.js" defer></script>
+</div>
+    </div>
+
+    
+        
+
+
+<div id="painel-membros">
+    <h2>Membros do calendário</h2>
+
+    
+        <ul class="lista-membros">
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Ana Beatriz Souza</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro papel-membro--admin">
+                            Admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Ana Beatriz Souza"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    
+                                        <button
+                                            type="button"
+                                            role="menuitem"
+                                            data-abrir-modal="modal-permissao-participante-1"
+                                        >Remover admin</button>
+                                    
+                                </li>
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Camila Ferreira Rocha</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro papel-membro--admin">
+                            Admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Camila Ferreira Rocha"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    
+                                        <button
+                                            type="button"
+                                            role="menuitem"
+                                            data-abrir-modal="modal-permissao-participante-3"
+                                        >Remover admin</button>
+                                    
+                                </li>
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Daniel Oliveira Costa</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro papel-membro--admin">
+                            Admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Daniel Oliveira Costa"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    
+                                        <button
+                                            type="button"
+                                            role="menuitem"
+                                            data-abrir-modal="modal-permissao-participante-4"
+                                        >Remover admin</button>
+                                    
+                                </li>
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Elisa Martins Pereira</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro papel-membro--admin">
+                            Admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Elisa Martins Pereira"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    
+                                        <button
+                                            type="button"
+                                            role="menuitem"
+                                            data-abrir-modal="modal-permissao-participante-5"
+                                        >Remover admin</button>
+                                    
+                                </li>
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Bruno Henrique Lima</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro">
+                            Não é admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Bruno Henrique Lima"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        data-abrir-modal="modal-permissao-participante-2"
+                                    >Promover a admin</button>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+                <li class="membro">
+                    <div class="membro__identidade">
+                        <p class="nome-membro">Felipe Andrade Nunes</p>
+                        <span aria-hidden="true">|</span>
+                        <span class="papel-membro">
+                            Não é admin do calendário
+                        </span>
+                        <span class="icone-email material-symbols-outlined">mail</span>
+                    </div>
+                    
+                        <div class="membro__menu-container">
+                            <button
+                                type="button"
+                                class="membro__menu-botao"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-label="Ações para Felipe Andrade Nunes"
+                            ><span class="material-symbols-outlined" aria-hidden="true">more_vert</span></button>
+                            <ul class="membro__menu" role="menu" hidden>
+                                <li role="none">
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        data-abrir-modal="modal-permissao-participante-6"
+                                    >Promover a admin</button>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    
+                </li>
+            
+        </ul>
+
+        
+            
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-1" aria-labelledby="titulo-permissao-1">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/1/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="false">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-1">Remover admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p>
+                                
+                                    Você deixará de ser administrador e voltará a ser participante comum.
+                                
+                            </p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Ao remover a permissão,
+                                    você deixará
+                                    de ser admin da turma <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-3" aria-labelledby="titulo-permissao-3">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/3/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="false">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-3">Remover admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p>
+                                
+                                    <strong>Camila Ferreira Rocha</strong> deixará de ser administrador e voltará a ser participante comum.
+                                
+                            </p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Ao remover a permissão,
+                                    essa pessoa deixará
+                                    de ser admin da turma <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-4" aria-labelledby="titulo-permissao-4">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/4/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="false">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-4">Remover admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p>
+                                
+                                    <strong>Daniel Oliveira Costa</strong> deixará de ser administrador e voltará a ser participante comum.
+                                
+                            </p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Ao remover a permissão,
+                                    essa pessoa deixará
+                                    de ser admin da turma <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-5" aria-labelledby="titulo-permissao-5">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/5/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="false">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-5">Remover admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p>
+                                
+                                    <strong>Elisa Martins Pereira</strong> deixará de ser administrador e voltará a ser participante comum.
+                                
+                            </p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Ao remover a permissão,
+                                    essa pessoa deixará
+                                    de ser admin da turma <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+
+            
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-2" aria-labelledby="titulo-permissao-2">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/2/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="true">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-2">Promover a admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p><strong>Bruno Henrique Lima</strong> passará a ser administrador.</p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Essa pessoa será admin da turma
+                                    <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+                
+                    <dialog class="cap-modal" id="modal-permissao-participante-6" aria-labelledby="titulo-permissao-6">
+                        <form
+                            class="cap-modal__conteudo"
+                            method="post"
+                            action="/calendarios/1/membros/6/permissao"
+                        >
+                            <input type="hidden" name="csrfmiddlewaretoken" value="XfaGf2HZccZSciJxRbLSR3nXPdwfcf9BBvSgzL6MzrdnLz6ftQ6MTGLDceYCYfXA">
+                            <input type="hidden" name="eh_admin" value="true">
+                            <input type="hidden" name="next" value="/calendarios/1/">
+                            <header class="cap-modal__cabecalho">
+                                <h3 class="cap-modal__titulo" id="titulo-permissao-6">Promover a admin?</h3>
+                                <button type="button" class="cap-modal__fechar" data-fechar-modal aria-label="Fechar">&times;</button>
+                            </header>
+
+                            <p><strong>Felipe Andrade Nunes</strong> passará a ser administrador.</p>
+                            
+                                <p class="cap-modal__aviso">
+                                    Atenção: admins da turma são admins de todos os calendários dela. Essa pessoa será admin da turma
+                                    <strong>e de todos os calendários da turma</strong>.
+                                </p>
+                            
+                            <p>Você tem certeza de que deseja realizar essa ação?</p>
+
+                            <footer class="cap-modal__rodape">
+                                <button type="button" class="cap-modal__botao" data-fechar-modal>Não</button>
+                                <button type="submit" class="cap-modal__botao cap-modal__botao--principal">Sim</button>
+                            </footer>
+                        </form>
+                    </dialog>
+                
+            
+        
+
+        
+        
+    
+</div>
+
+
+    
+</div>
+
+    </main>
+
+    <script src="static/core/js/base.js"></script>
+    <script src="static/core/js/modal.js"></script>
+    <script src="static/turmas/js/modal_entrar_turma.js"></script>
+    <script src="static/eventos/js/criar_calendario.js" defer></script>
+    <script src="static/eventos/js/evento.js" defer></script>
+    <script src="static/eventos/js/gerenciador_modal_evento.js" defer></script>
+    <script src="static/core/js/menu_lateral.js"></script>
+    
+    <script>
+        window.calendarEvents = [];
+
+        const DAYS_PT = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+        const MONTHS_PT = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+        let weekOffset = 0;
+        const BASE_DATE = new Date();
+        const PIXELS_PER_HOUR = 30;
+        BASE_DATE.setHours(0, 0, 0, 0);
+
+        function getWeekStart() {
+            const start = new Date(BASE_DATE);
+            const dayIndex = start.getDay();
+            const diffToSunday = (dayIndex + 1) % 7;
+            start.setDate(start.getDate() - diffToSunday + weekOffset * 7);
+            return start;
+        }
+        function formatHour(value) {
+            const hour = Math.floor(value);
+            const minute = Math.round((value - hour) * 60);
+            return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+        }
+
+        function toISODate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function renderWeekView() {
+            const weekStart = getWeekStart();
+            const monthLabel = document.getElementById('calendar-month-label');
+            monthLabel.textContent = `${MONTHS_PT[weekStart.getMonth()]} ${weekStart.getFullYear()}`;
+            const daysContainer = document.getElementById('calendar-days');
+            daysContainer.innerHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(weekStart);
+                date.setDate(weekStart.getDate() + i);
+
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day-header';
+                dayElement.innerHTML = `<span>${DAYS_PT[date.getDay()]}</span><strong>${String(date.getDate()).padStart(2, '0')}</strong>`;
+                daysContainer.appendChild(dayElement);
+            }
+            const timeColumn = document.getElementById('calendar-times');
+            timeColumn.innerHTML = '';
+
+            for (let hour = 0; hour <= 24; hour++) {
+                const slot = document.createElement('div');
+                slot.className = 'calendar-time-slot';
+                const label = document.createElement('span');
+                label.textContent = `${String(hour).padStart(2, '0')}:00`;
+                slot.appendChild(label);
+                timeColumn.appendChild(slot);
+            }
+
+            const columns = document.getElementById('calendar-columns');
+            columns.innerHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(weekStart);
+                date.setDate(weekStart.getDate() + i);
+                const dateKey = toISODate(date);
+                const column = document.createElement('div');
+                column.className = 'calendar-day-column';
+
+                for (let hour = 0; hour <= 24; hour++) {
+                    const hourCell = document.createElement('div');
+                    hourCell.className = 'calendar-hour-cell';
+                    column.appendChild(hourCell);
+                }
+
+                const dayEvents = window.calendarEvents.filter((event) => event.date === dateKey);
+                dayEvents.forEach((event) => {
+                    const block = document.createElement('div');
+                    block.className = 'calendar-event-block';
+                    block.setAttribute('role', 'button');
+                    block.dataset.eventoId = event.id;
+                    block.tabIndex = 0;
+                    block.style.top = `${event.start * PIXELS_PER_HOUR}px`;
+                    block.style.height = `${(event.end - event.start) * PIXELS_PER_HOUR}px`;
+                    block.style.backgroundColor = event.color || '#A8D8EA';
+                    block.innerHTML = `
+                        <div class="calendar-event-title">${event.title}</div>
+                        <div class="calendar-event-time">${formatHour(event.start)} - ${formatHour(event.end)}</div>
+                    `;
+                    column.appendChild(block);
+                });
+
+                columns.appendChild(column);
+            }
+        }
+
+        // Event listener para o botão é agora gerenciado por gerenciador_modal_evento.js(o arquivo que gerencia quando o modal aparece e desaparece.)
+
+        document.addEventListener('click', function (event) {
+            const action = event.target.closest('[data-action]');
+            if (!action) {
+                return;
+            }
+            const selectedDate = getWeekStart();
+            if (action.dataset.action === 'today') {
+                weekOffset = 0;
+                renderWeekView();
+                return;
+            }
+            if (action.dataset.action === 'prev') {
+                weekOffset -= 1;
+                renderWeekView();
+                return;
+            }
+            if (action.dataset.action === 'next') {
+                weekOffset += 1;
+                renderWeekView();
+            }
+        });
+
+        renderWeekView();
+    </script>
+    <script src="static/core/js/grade_eventos.js" defer></script>
+    <script src="static/core/js/painel_membros.js" defer></script>
+    
+        <script src="static/core/js/submenu.js" defer></script>
+    
+
+</body>
+</html>

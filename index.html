@@ -1,0 +1,193 @@
+<title>CAP · Demonstração</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: uma coluna estreita com a apresentação e uma grade de atalhos para as telas. */
+:root {
+    --fundo: #f6f7fb;
+    --superficie: #ffffff;
+    --texto: #1c1f2a;
+    --texto-2: #5b6172;
+    --borda: #e3e6ef;
+    --acento: #2a6fdb;
+    --acento-suave: #e6efff;
+    --fonte-titulo: "Space Grotesk", Inter, system-ui, sans-serif;
+    --fonte-texto: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --fundo: #14161d; --superficie: #1d2029; --texto: #eef0f6; --texto-2: #a3a9ba;
+        --borda: #2d313d; --acento: #7aa7ff; --acento-suave: #22304d; color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --fundo: #14161d; --superficie: #1d2029; --texto: #eef0f6; --texto-2: #a3a9ba;
+    --borda: #2d313d; --acento: #7aa7ff; --acento-suave: #22304d; color-scheme: dark;
+}
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 15px;
+    line-height: 1.55;
+}
+.pagina {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-block: 48px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.marca {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--acento);
+}
+h1 {
+    margin: 6px 0 10px;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.1;
+    text-wrap: balance;
+}
+.intro {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--texto-2);
+}
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.botao {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    background: var(--superficie);
+}
+.botao--principal {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: #fff;
+}
+:root[data-theme="dark"] .botao--principal { color: #0d1526; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .botao--principal { color: #0d1526; } }
+.botao:focus-visible, .tela:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--texto-2);
+}
+.telas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+}
+.tela {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--superficie);
+    color: var(--texto);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+}
+.tela:hover { border-color: var(--acento); transform: translateY(-1px); }
+.tela strong { font-weight: 600; }
+.tela span { font-size: 13px; color: var(--texto-2); }
+.sigla {
+    display: inline-grid;
+    place-items: center;
+    min-width: 30px;
+    height: 22px;
+    margin-right: 6px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: 1px;
+}
+.limites {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+}
+.limites div {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+}
+.limites ul { margin: 6px 0 0; padding-left: 18px; color: var(--texto-2); font-size: 14px; }
+.limites strong { font-size: 14px; }
+.rodape { font-size: 13px; color: var(--texto-2); }
+@media (prefers-reduced-motion: reduce) { .tela { transition: none; } }
+</style>
+
+<main class="pagina">
+    <header>
+        <div class="marca">CAP · Projeto Integrador IFRN</div>
+        <h1>Calendário acadêmico de turmas e eventos</h1>
+        <p class="intro">Esta é uma versão estática do CAP, gerada a partir do projeto real com os dados de exemplo da semana atual. A navegação, o menu lateral, a grade e os modais funcionam como no sistema; o que dependeria do servidor só mostra um aviso.</p>
+        <div class="acoes">
+            <a class="botao botao--principal" href="agenda.html">Abrir a agenda</a>
+            <a class="botao" href="login.html">Começar pelo login</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>Telas</h2>
+        <div class="telas">
+            <a class="tela" href="agenda.html"><strong>Agenda</strong><span>Eventos de todos os calendários e turmas</span></a>
+            <a class="tela" href="turma-1.html"><strong><span class="sigla">3M</span>Infoweb 3M</strong><span>Página de turma com abas</span></a>
+            <a class="tela" href="turma-2.html"><strong><span class="sigla">2V</span>Infoweb 2V</strong><span>Turma com mais calendários</span></a>
+            <a class="tela" href="calendario-21.html"><strong>Atividade física</strong><span>Calendário pessoal (sem turma)</span></a>
+            <a class="tela" href="perfil.html"><strong>Perfil</strong><span>Dados da conta e turmas</span></a>
+            <a class="tela" href="cadastro.html"><strong>Cadastro</strong><span>Criação de conta</span></a>
+        </div>
+    </section>
+
+    <section class="limites">
+        <div>
+            <strong>Funciona</strong>
+            <ul>
+                <li>Menu lateral, recolher e gaveta no celular</li>
+                <li>Caixas de seleção (lembradas neste navegador)</li>
+                <li>Detalhes dos eventos, abas e modais</li>
+            </ul>
+        </div>
+        <div>
+            <strong>Só no projeto rodando</strong>
+            <ul>
+                <li>Salvar eventos, turmas e calendários</li>
+                <li>Entrar em turma com código</li>
+                <li>Trocar de semana na grade</li>
+            </ul>
+        </div>
+    </section>
+
+    <p class="rodape">Para ver a versão de celular no computador, abra uma tela e diminua a largura da janela.</p>
+</main>
